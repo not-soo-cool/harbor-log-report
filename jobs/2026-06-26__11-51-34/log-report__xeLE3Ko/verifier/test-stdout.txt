@@ -1,0 +1,19 @@
+ERROR: usage: pytest [options] [file_or_dir] [file_or_dir] [...]
+pytest: error: unrecognized arguments: --json-report --json-report-file=/logs/verifier/ctrf.json
+  inifile: None
+  rootdir: /tests
+
+Pytest exit code: 4
+/logs:
+agent
+artifacts
+verifier
+
+/logs/agent:
+oracle.txt
+
+/logs/artifacts:
+
+/logs/verifier:
+reward.txt
+test-stdout.txt

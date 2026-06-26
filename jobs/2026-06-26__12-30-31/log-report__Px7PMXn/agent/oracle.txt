@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/solution/solve.py", line 1, in <module>
+    raise Exception("TESTING ORACLE")
+Exception: TESTING ORACLE

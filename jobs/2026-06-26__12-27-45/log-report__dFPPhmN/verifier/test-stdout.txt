@@ -1,0 +1,35 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.13, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3.12
+cachedir: .pytest_cache
+metadata: {'Python': '3.12.13', 'Platform': 'Linux-6.12.54-linuxkit-aarch64-with-glibc2.41', 'Packages': {'pytest': '8.4.1', 'pluggy': '1.6.0'}, 'Plugins': {'json-report': '1.5.0', 'metadata': '3.1.1'}}
+rootdir: /tests
+plugins: json-report-1.5.0, metadata-3.1.1
+collecting ... collected 3 items
+
+../tests/test_outputs.py::test_report_exists PASSED                      [ 33%]
+../tests/test_outputs.py::test_report_is_valid_json PASSED               [ 66%]
+../tests/test_outputs.py::test_report_contents FAILED                    [100%]
+
+=================================== FAILURES ===================================
+_____________________________ test_report_contents _____________________________
+
+    def test_report_contents():
+        with REPORT.open() as f:
+            actual = json.load(f)
+    
+>       assert actual == expected_report()
+E       AssertionError: assert {'top_path': ...nique_ips': 3} == {'top_path': ...nique_ips': 3}
+E         
+E         Omitting 2 identical items, use -vv to show
+E         Differing items:
+E         {'total_requests': 6} != {'total_requests': 7}
+E         
+E         Full diff:
+E           {...
+E         
+E         ...Full output truncated (7 lines hidden), use '-vv' to show
+
+/tests/test_outputs.py:47: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_outputs.py::test_report_contents - AssertionError: asser...
+========================= 1 failed, 2 passed in 0.01s ==========================
